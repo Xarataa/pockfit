@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="ka">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>PockFit</title>
+</head>
+<!--
+  PockFit sign-up confirmation email (Supabase → Authentication → Emails → Confirm signup).
+  Georgian first, then English, then Russian. {{ .Token }} (the 8-digit code typed in the app, CheckEmail.tsx)
+  and {{ .ConfirmationURL }} (the old link, kept as a fallback) are filled in by Supabase. Subject: "PockFit-ის კოდი: {{ .Token }}".
+  Email apps ignore page styles, so every colour is written on the element (the app's Sunset colours).
+-->
+<body style="margin:0;padding:0;background:#FFF6F1;font-family:'Noto Sans Georgian','Segoe UI',Helvetica,Arial,sans-serif;color:#1E1633;">
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#FFF6F1;">
+    <tr>
+      <td align="center" style="padding:24px 12px;">
+        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:480px;background:#FFFFFF;border-radius:20px;overflow:hidden;">
+          <tr>
+            <td style="background:#1E1633;padding:24px 24px 22px;">
+              <table role="presentation" cellpadding="0" cellspacing="0">
+                <tr>
+                  <td style="padding-right:10px;"><img src="https://www.pockfit.ge/icon-192.png" width="40" height="40" alt="" style="display:block;border-radius:11px;"></td>
+                  <td style="font-size:24px;font-weight:800;color:#FFFFFF;">Pock<span style="color:#FF5A3C;">Fit</span></td>
+                </tr>
+              </table>
+              <p style="margin:10px 0 0;font-size:13px;font-weight:600;color:#CFC7E2;">მთელი ფიტნესი შენს ჯიბეში · Whole fitness in your pocket</p>
+            </td>
+          </tr>
+          <tr>
+            <td style="padding:26px 24px 8px;">
+              <h1 style="margin:0 0 10px;font-size:22px;line-height:1.25;font-weight:800;color:#1E1633;">თქვენი კოდი</h1>
+              <p style="margin:0 0 16px;font-size:15px;line-height:1.55;color:#4A4260;">
+                მადლობა, რომ PockFit-ს შემოუერთდით! ჩაწერეთ ეს კოდი PockFit-ში, იმავე ეკრანზე, სადაც დარეგისტრირდით:
+              </p>
+              <table role="presentation" cellpadding="0" cellspacing="0" width="100%">
+                <tr>
+                  <td align="center" style="border-radius:14px;background:#FBF1EC;padding:16px 12px;">
+                    <span style="display:block;font-size:34px;line-height:1.1;font-weight:800;letter-spacing:6px;color:#1E1633;font-family:'Segoe UI',Helvetica,Arial,sans-serif;">{{ .Token }}</span>
+                  </td>
+                </tr>
+              </table>
+              <p style="margin:16px 0 0;font-size:13px;line-height:1.5;color:#6B6280;">
+                კოდი მოქმედებს 1 საათი. ვერ წერთ? <a href="{{ .ConfirmationURL }}" style="color:#C2361C;font-weight:700;">დაადასტურეთ ამ ბმულით</a> და შემდეგ შედით ანგარიშში.
+                თუ PockFit-ზე ანგარიში არ შეგიქმნიათ, უბრალოდ წაშალეთ ეს წერილი.
+              </p>
+            </td>
+          </tr>
+          <tr>
+            <td style="padding:18px 24px 0;"><div style="border-top:1px solid #F0E4DE;"></div></td>
+          </tr>
+          <tr>
+            <td lang="en" style="padding:18px 24px 8px;">
+              <h2 style="margin:0 0 8px;font-size:18px;font-weight:800;color:#1E1633;">Your code</h2>
+              <p style="margin:0 0 12px;font-size:14px;line-height:1.55;color:#4A4260;">
+                Thanks for joining PockFit! Type this code in PockFit, on the same screen where you signed up:
+              </p>
+              <table role="presentation" cellpadding="0" cellspacing="0" width="100%">
+                <tr>
+                  <td align="center" style="border-radius:14px;background:#FBF1EC;padding:16px 12px;">
+                    <span style="display:block;font-size:28px;line-height:1.1;font-weight:800;letter-spacing:6px;color:#1E1633;font-family:'Segoe UI',Helvetica,Arial,sans-serif;">{{ .Token }}</span>
+                  </td>
+                </tr>
+              </table>
+              <p style="margin:14px 0 0;font-size:13px;line-height:1.5;color:#6B6280;">
+                The code works for 1 hour. Can't type it? <a href="{{ .ConfirmationURL }}" style="color:#C2361C;font-weight:700;">Confirm with this link</a>, then log in.
+                If you didn't make a PockFit account, just delete this email.
+              </p>
+            </td>
+          </tr>
+          <tr>
+            <td style="padding:18px 24px 0;"><div style="border-top:1px solid #F0E4DE;"></div></td>
+          </tr>
+          <tr>
+            <td lang="ru" style="padding:18px 24px 8px;">
+              <h2 style="margin:0 0 8px;font-size:18px;font-weight:800;color:#1E1633;">Твой код</h2>
+              <p style="margin:0 0 12px;font-size:14px;line-height:1.55;color:#4A4260;">
+                Спасибо, что присоединился к PockFit! Введи этот код в PockFit, на том же экране, где регистрировался:
+              </p>
+              <table role="presentation" cellpadding="0" cellspacing="0" width="100%">
+                <tr>
+                  <td align="center" style="border-radius:14px;background:#FBF1EC;padding:16px 12px;">
+                    <span style="display:block;font-size:28px;line-height:1.1;font-weight:800;letter-spacing:6px;color:#1E1633;font-family:'Segoe UI',Helvetica,Arial,sans-serif;">{{ .Token }}</span>
+                  </td>
+                </tr>
+              </table>
+              <p style="margin:14px 0 0;font-size:13px;line-height:1.5;color:#6B6280;">
+                Код действует 1 час. Не получается ввести? <a href="{{ .ConfirmationURL }}" style="color:#C2361C;font-weight:700;">Подтверди по этой ссылке</a> и войди.
+                Если ты не создавал аккаунт в PockFit, просто удали это письмо.
+              </p>
+            </td>
+          </tr>
+          <tr>
+            <td style="padding:22px 24px 24px;">
+              <p style="margin:0;font-size:12px;line-height:1.5;color:#6B6280;">
+                კითხვები? · Questions? · Вопросы? <a href="mailto:info@pockfit.ge" style="color:#C2361C;font-weight:700;">info@pockfit.ge</a><br>
+                <a href="https://www.pockfit.ge" style="color:#6B6280;">www.pockfit.ge</a>
+              </p>
+            </td>
+          </tr>
+        </table>
+      </td>
+    </tr>
+  </table>
+</body>
+</html>

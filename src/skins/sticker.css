@@ -1,0 +1,89 @@
+/* Bold sticker skin (doc "Cosmetic variants"): playful and loud, like stickers on a gym bag. Sand page,
+   every card and button with a thick black outline and a hard black shadow, lilac top, yellow / mint / coral.
+   Headings in Unbounded, text in Figtree; Georgian letters fall back to Noto Sans Georgian.
+   Looks only: the screens keep every word and button. Loaded only when someone uses it (lib/skin.ts). */
+
+:root[data-skin="sticker"] {
+  --color-page: #F6F0E2;
+  --color-card: #FFFFFF;
+  --color-ink: #111111;
+  --color-mut: #4A4540;
+  --color-line: #E4D9C2;
+  --color-line2: #111111;
+  --color-field: #FFF6DC;
+  --color-pri: #FF5A3C;
+  --color-on-pri: #111111;
+  --color-pri-ink: #B5321A;
+  --color-pri-soft: #FFD84D;
+  --color-sec: #6C4DF6;
+  --color-sec-ink: #3B2A8C;
+  --color-sec-soft: #C9B8FF;
+  --color-ok-soft: #A8EBC9;
+  --color-ok-ink: #0B5A3B;
+  --color-hero: #111111;
+  --color-hero-mut: #CFC9BF;
+  --font-sans: "Figtree Variable", "Noto Sans Georgian Variable", system-ui, sans-serif;
+  --font-display: "Unbounded", "Noto Sans Georgian Variable", system-ui, sans-serif;
+  --stk: 2.5px solid #111111;
+  --stk-sh: 4px 4px 0 #111111;
+}
+
+:root[data-skin="sticker"] .big { font-weight: 800; letter-spacing: -0.01em; }
+
+/* the screen: sand behind everything, the top part is a lilac sticker card with dark text */
+:root[data-skin="sticker"] .sk-screen { background: var(--color-page); }
+:root[data-skin="sticker"] .sk-top {
+  background: #C9B8FF;
+  color: #111111;
+  --color-white: #111111;
+  --color-hero-mut: #2E2840;
+  margin: 10px 10px 4px;
+  border: var(--stk);
+  border-radius: 22px;
+  box-shadow: var(--stk-sh);
+}
+:root[data-skin="sticker"] .sk-sheet { border-radius: 0; }
+
+/* cards: white with the black outline and hard shadow */
+:root[data-skin="sticker"] :is(.sk-card, .bg-card[class*="rounded-[14px]"], .bg-card[class*="rounded-[16px]"], .bg-card[class*="rounded-[18px]"], .bg-card[class*="rounded-[20px]"]) {
+  border: var(--stk);
+  box-shadow: var(--stk-sh);
+  border-radius: 18px;
+}
+/* a card inside a card only gets the outline */
+:root[data-skin="sticker"] :is(.sk-card, .bg-card) :is(.sk-card, .bg-card[class*="rounded-[16px]"], .bg-card[class*="rounded-[18px]"]) { box-shadow: none; border-width: 2px; }
+/* the dark summary panel becomes a yellow sticker */
+:root[data-skin="sticker"] .sk-board {
+  background: #FFD84D;
+  color: #111111;
+  --color-white: #111111;
+  --color-hero-mut: #3A3426;
+  border: var(--stk);
+  box-shadow: var(--stk-sh);
+}
+
+/* buttons */
+:root[data-skin="sticker"] :is(.sk-btn, button.bg-pri, a.bg-pri) { border: var(--stk); box-shadow: var(--stk-sh); font-weight: 800; }
+:root[data-skin="sticker"] :is(.sk-btn-dark, button.bg-hero, a.bg-hero) { border: var(--stk); box-shadow: 4px 4px 0 #FF5A3C; }
+:root[data-skin="sticker"] .sk-btn2 { border: var(--stk); box-shadow: 3px 3px 0 #111111; }
+:root[data-skin="sticker"] .sk-btn-sm { border: 2px solid #111111; background: #FFFFFF; }
+:root[data-skin="sticker"] :is(.sk-btn, .sk-btn-dark, .sk-btn2, button.bg-pri, button.bg-hero):active:not(:disabled) { transform: translate(2px, 2px); box-shadow: 1px 1px 0 #111111; }
+:root[data-skin="sticker"] .sk-pill { border-width: 2px; border-color: #111111; }
+
+/* typing boxes, tags, bars, switches */
+:root[data-skin="sticker"] :is(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]), textarea, select) { border: 2px solid #111111; }
+:root[data-skin="sticker"] .sk-chip { border: 2px solid #111111; }
+:root[data-skin="sticker"] .sk-bar { border: 2px solid #111111; background: #FFFFFF; height: 12px; }
+:root[data-skin="sticker"] .sk-seg { border: 2px solid #111111; background: #FFFFFF; }
+:root[data-skin="sticker"] .sk-seg > [aria-pressed="true"] { background: #FFD84D; box-shadow: none; outline: 2px solid #111111; }
+
+/* the tab bar floats as one outlined sticker; the open tab is coral */
+:root[data-skin="sticker"] .sk-tabs {
+  bottom: 10px;
+  margin: 0 10px 10px;
+  border: var(--stk);
+  border-radius: 20px;
+  background: #FFFFFF;
+  box-shadow: var(--stk-sh);
+}
+:root[data-skin="sticker"] .sk-tab-on { background: #FF5A3C; border: 2px solid #111111; }

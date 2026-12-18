@@ -1,0 +1,17 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["LGVUZ2X2BW.ge.pockfit.app"],
+        "components": [
+          { "/": "/api/*", "exclude": true },
+          { "/": "/", "exclude": true },
+          { "/": "/prices", "exclude": true },
+          { "/": "/*" }
+        ],
+        "appID": "LGVUZ2X2BW.ge.pockfit.app",
+        "paths": ["NOT /api/*", "NOT /", "NOT /prices", "*"]
+      }
+    ]
+  }
+}

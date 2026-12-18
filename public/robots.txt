@@ -1,0 +1,10 @@
+User-agent: *
+Allow: /
+Disallow: /coach
+Disallow: /client
+Disallow: /admin
+Disallow: /join/
+Disallow: /reset-password
+Disallow: /api/
+
+Sitemap: https://www.pockfit.ge/sitemap.xml

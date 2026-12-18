@@ -1,0 +1,11 @@
+/* Landing section 02 drawing (LandingFlow.tsx): lines draw in, the PockFit ball pops, apps fly into it. */
+.lf-draw { stroke-dasharray: 700; stroke-dashoffset: 700; animation: lf-drw 1.1s ease-out forwards; }
+@keyframes lf-drw { to { stroke-dashoffset: 0; } }
+.lf-pop { transform-box: fill-box; transform-origin: center; transition: transform .6s cubic-bezier(.3, 1.6, .5, 1), opacity .3s; }
+.lf-app { transform-box: fill-box; transform-origin: center; transition: transform .75s cubic-bezier(.55, 0, .3, 1), opacity .75s ease-in; }
+.lf-fade { transition: opacity .45s; }
+.lf-pulse { animation: lf-pls .6s ease-out; }
+@keyframes lf-pls { 40% { stroke-width: 10; } }
+/* "reduce motion": the finished picture, no movement */
+.lf-still *, .lf-still { transition: none !important; animation: none !important; }
+.lf-still .lf-draw { stroke-dashoffset: 0; }

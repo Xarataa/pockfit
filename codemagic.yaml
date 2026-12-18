@@ -1,0 +1,50 @@
+# Codemagic: builds the PockFit store app in the cloud (a Mac; we have none) and sends it to Apple.
+# Written 2026-11-23, NOT used yet: it needs the Apple Developer account (pending) and, in Codemagic,
+#   1. Team / Personal settings → Integrations → Developer Portal: an App Store Connect API key named "PockFit ASC"
+#   2. the env group "supabase" (VITE_SUPABASE_URL, VITE_SUPABASE_ANON_KEY) — already added 2026-11-23
+# Start it by hand in Codemagic (Start new build → ios-release). One build ≈ 10-20 minutes of the free 500.
+# The finished app goes to TestFlight; submitting it for review is done in App Store Connect.
+# Android comes later (Google Play), as a second workflow here.
+
+workflows:
+  ios-release:
+    name: iOS → TestFlight
+    max_build_duration: 60
+    instance_type: mac_mini_m2
+    integrations:
+      app_store_connect: PockFit ASC
+    environment:
+      groups:
+        - supabase
+      ios_signing:
+        distribution_type: app_store
+        bundle_identifier: ge.pockfit.app
+      node: 22
+      xcode: latest
+    scripts:
+      - name: Install packages
+        script: npm ci
+      - name: Build the app version of the website and copy it into the iPhone project
+        # .env.app (in git) turns on store mode; the Supabase values come from the "supabase" group
+        script: npm run build:app
+      - name: Use the App Store signing files
+        script: xcode-project use-profiles --project ios/App/App.xcodeproj
+      - name: Give every build a new number (Apple refuses the same number twice)
+        script: |
+          cd ios/App
+          agvtool new-version -all $BUILD_NUMBER
+      - name: Build the iPhone app (.ipa)
+        script: xcode-project build-ipa --project ios/App/App.xcodeproj --scheme App
+    artifacts:
+      - build/ios/ipa/*.ipa
+      - /tmp/xcodebuild_logs/*.log
+    publishing:
+      app_store_connect:
+        auth: integration
+        submit_to_testflight: false  # true also sends it to external testers (needs extra Apple info); internal testing works without it
+      email:
+        recipients:
+          - info@pockfit.ge
+        notify:
+          success: true
+          failure: true

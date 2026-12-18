@@ -1,0 +1,106 @@
+/* Retro gym skin (doc "Cosmetic variants"): a warm 1970s gym look, like old fitness posters and vintage
+   tracksuits. Cream page, chocolate text, burnt orange / mustard / olive, three racing stripes on top,
+   soft round serif headings (Fraunces, SOFT 100, WONK 1), pills everywhere, dotted lines between rows.
+   Georgian headings fall back to Noto Serif Georgian. The orange is a little darker than the doc's
+   #D9622B so the cream button text stays readable (4.5:1).
+   Looks only: the screens keep every word and button. Loaded only when someone uses it (lib/skin.ts). */
+
+:root[data-skin="retro"] {
+  --color-page: #F4E8D3;
+  --color-card: #FBF4E6;
+  --color-ink: #3B2316;
+  --color-mut: #6B4B37;
+  --color-line: #C9AE8A;
+  --color-line2: #A98962;
+  --color-field: #EBDCC0;
+  --color-pri: #B84A1A;
+  --color-on-pri: #FFF6E8;
+  --color-pri-ink: #A1401A;
+  --color-pri-soft: #F3D3B0;
+  --color-sec: #E5A93A;
+  --color-sec-ink: #7A4D08;
+  --color-sec-soft: #F5E1B5;
+  --color-ok: #7A8B3A;
+  --color-ok-ink: #4D5A1E;
+  --color-ok-soft: #E2E5C4;
+  --color-hero: #3B2316;
+  --color-hero-mut: #E6D5B8;
+  --font-sans: "Work Sans Variable", "Noto Sans Georgian Variable", system-ui, sans-serif;
+  --font-display: "Fraunces Variable", "Noto Serif Georgian Variable", Georgia, serif;
+}
+
+:root[data-skin="retro"] .big {
+  font-weight: 900;
+  letter-spacing: 0;
+  font-variation-settings: "SOFT" 100, "WONK" 1, "opsz" 72;
+}
+
+/* the screen: cream top with three racing stripes (orange, mustard, olive) and brown text */
+:root[data-skin="retro"] .sk-screen { background: var(--color-page); }
+:root[data-skin="retro"] .sk-top {
+  background: #F4E8D3;
+  color: #3B2316;
+  --color-white: #3B2316;
+  --color-hero-mut: #6B4B37;
+  position: relative;
+  padding-top: calc(1rem + 30px);
+}
+:root[data-skin="retro"] .sk-top::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 24px;
+  background: linear-gradient(#D9622B 0 6px, transparent 6px 9px, #E5A93A 9px 15px, transparent 15px 18px, #7A8B3A 18px 24px);
+  pointer-events: none;
+}
+:root[data-skin="retro"] .sk-sheet { border-radius: 0; }
+
+/* cards: soft and round */
+:root[data-skin="retro"] :is(.sk-card, .bg-card[class*="rounded-[14px]"], .bg-card[class*="rounded-[16px]"], .bg-card[class*="rounded-[18px]"], .bg-card[class*="rounded-[20px]"]) {
+  border-radius: 26px;
+  box-shadow: 0 0 0 1.5px #E2CDA9;
+}
+/* the dark summary panel: a mustard block */
+:root[data-skin="retro"] .sk-board {
+  background: #E5A93A;
+  color: #3B2316;
+  --color-white: #3B2316;
+  --color-hero-mut: #5A3A22;
+  border-radius: 26px;
+}
+
+/* dotted lines between rows */
+:root[data-skin="retro"] .border-line { border-style: dotted; border-color: #A98962; }
+:root[data-skin="retro"] :is(.border-b.border-line, .border-t.border-line) { border-bottom-width: 2px; }
+:root[data-skin="retro"] .border-t.border-line { border-bottom-width: 0; border-top-width: 2px; }
+
+/* pills everywhere */
+:root[data-skin="retro"] :is(.sk-btn, .sk-btn-dark, .sk-btn2, .sk-btn-sm, button.bg-pri, a.bg-pri, button.bg-hero, a.bg-hero) { border-radius: 999px; }
+:root[data-skin="retro"] .sk-btn2 { border: 2px solid #3B2316; }
+:root[data-skin="retro"] .sk-btn-sm { background: #E5A93A; color: #3B2316; }
+:root[data-skin="retro"] :is(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]), select) {
+  border: 2px solid #3B2316;
+  border-radius: 999px;
+  background: #FFFFFF;
+}
+:root[data-skin="retro"] textarea { border: 2px solid #3B2316; border-radius: 22px; background: #FFFFFF; }
+:root[data-skin="retro"] .sk-seg { background: #E6D5B8; border-radius: 999px; }
+:root[data-skin="retro"] .sk-seg > button { border-radius: 999px; }
+:root[data-skin="retro"] .sk-seg > [aria-pressed="true"] { background: #3B2316; color: #F4E8D3; }
+
+/* progress bars: orange and mustard stripes */
+:root[data-skin="retro"] .sk-bar > :is(.bg-pri, .bg-sec) {
+  background: repeating-linear-gradient(90deg, #D9622B 0 12px, #E5A93A 12px 24px);
+}
+
+/* the tab bar is a brown band, the open tab a mustard pill */
+:root[data-skin="retro"] .sk-tabs {
+  background: #3B2316;
+  border-top: 0;
+  --color-ink: #F4E8D3;
+  --color-mut: #D9C6A5;
+}
+:root[data-skin="retro"] .sk-tab-on { background: #E5A93A; color: #3B2316; }
+
+/* typing boxes keep a solid edge (the dotted rule above is for lines between rows) */
+:root[data-skin="retro"] :is(input, textarea, select).border-line { border-style: solid; border-color: #3B2316; }

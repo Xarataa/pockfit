@@ -1,0 +1,212 @@
+@import "tailwindcss";
+
+/* Sunset Pulse: coral buttons, violet progress, plum ink on a warm ground */
+@theme {
+  --font-sans: "Onest Variable", "Noto Sans Georgian Variable", system-ui, sans-serif;
+  --font-display: "Onest Variable", "Noto Sans Georgian Variable", system-ui, sans-serif;
+  --color-page: #FFF6F1;
+  --color-card: #FFFFFF;
+  --color-ink: #1E1633;
+  --color-mut: #6B6280;
+  --color-line: #F0E4DE;
+  --color-line2: #D9C9C1;
+  --color-field: #FBF1EC;
+  --color-pri: #FF5A3C;
+  --color-on-pri: #1E1633;
+  --color-pri-ink: #C2361C;
+  --color-pri-soft: #FFE3D9;
+  --color-sec: #6C4DF6;
+  --color-sec-ink: #5236D6;
+  --color-sec-soft: #ECE7FF;
+  --color-ok: #12B886;
+  --color-ok-ink: #0B7A55;
+  --color-ok-soft: #DCF7EC;
+  --color-warn-ink: #8A5300;
+  --color-warn-soft: #FFF0C7;
+  --color-hero: #1E1633;
+  --color-hero-mut: #CFC7E2;
+  --color-danger: #B42318;
+  /* water (67, Giorgi 2026-11-06): real water blue, the same in every palette; white text on water-deep */
+  --color-water: #3BA4F0;
+  --color-water-deep: #1F6FC0;
+  --color-water-soft: #E3F2FD;
+  --color-water-ink: #145FA3;
+}
+
+/* other palettes, picked in Profile (lib/theme.ts). Hero and ink stay dark: white text sits on them.
+   Done/warn/danger colours are shared. Text pairs checked for 4.5:1 contrast. */
+@layer base {
+  :root[data-theme="ocean"] {
+    --color-page: #F2F8FB; --color-ink: #0F2233; --color-mut: #566878; --color-line: #DDE8EF; --color-line2: #C3D3DD;
+    --color-field: #EAF3F8; --color-pri: #22A6CF; --color-on-pri: #0F2233; --color-pri-ink: #0A6A88; --color-pri-soft: #D8F0F8;
+    --color-sec: #3B5BDB; --color-sec-ink: #2F4AC0; --color-sec-soft: #E5EBFF; --color-hero: #0F2233; --color-hero-mut: #B9CBD8;
+  }
+  :root[data-theme="forest"] {
+    --color-page: #F4F8F2; --color-ink: #17261C; --color-mut: #5A6A5E; --color-line: #E0E9DC; --color-line2: #C6D4C0;
+    --color-field: #EDF4EA; --color-pri: #5CC46F; --color-on-pri: #17261C; --color-pri-ink: #2A7439; --color-pri-soft: #DDF3E1;
+    --color-sec: #D97A0B; --color-sec-ink: #8F5205; --color-sec-soft: #FCEBD3; --color-hero: #17261C; --color-hero-mut: #BFD0C3;
+  }
+  :root[data-theme="berry"] {
+    --color-page: #FCF4F8; --color-ink: #2A1426; --color-mut: #6E5A69; --color-line: #F1E1EA; --color-line2: #DCC5D2;
+    --color-field: #F9ECF3; --color-pri: #F2609F; --color-on-pri: #2A1426; --color-pri-ink: #AE2368; --color-pri-soft: #FDE0EE;
+    --color-sec: #7C3AED; --color-sec-ink: #6526D0; --color-sec-soft: #EEE5FF; --color-hero: #2A1426; --color-hero-mut: #D7C2D1;
+  }
+  :root[data-theme="lime"] {
+    --color-page: #F5F5F2; --color-ink: #18181B; --color-mut: #5F5F67; --color-line: #E6E6E1; --color-line2: #CFCFC8;
+    --color-field: #EFEFEA; --color-pri: #C6F135; --color-on-pri: #18181B; --color-pri-ink: #4A7A0C; --color-pri-soft: #EEFBC8;
+    --color-sec: #2563EB; --color-sec-ink: #1D4ED8; --color-sec-soft: #E3EBFF; --color-hero: #18181B; --color-hero-mut: #C4C4CC;
+  }
+  /* red + black: white text on the red buttons (dark text on this red is too weak) */
+  :root[data-theme="red"] {
+    --color-page: #F7F4F4; --color-ink: #141414; --color-mut: #5E5858; --color-line: #ECE4E4; --color-line2: #D6CACA;
+    --color-field: #F2ECEC; --color-pri: #D90429; --color-on-pri: #FFFFFF; --color-pri-ink: #B00020; --color-pri-soft: #FDE2E4;
+    --color-sec: #1F1F1F; --color-sec-ink: #1F1F1F; --color-sec-soft: #E9E9E9; --color-hero: #141414; --color-hero-mut: #C9C3C3;
+  }
+}
+
+/* headings and big numbers (redesign 3, V3): Onest bold, tight; Georgian letters fall back to Noto */
+@utility big {
+  font-family: var(--font-display);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.025em;
+  font-variant-numeric: tabular-nums;
+}
+
+body {
+  font-family: var(--font-sans);
+  background: var(--color-page);
+  color: var(--color-ink);
+  margin: 0;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* in the base layer so text-* classes on links win (unlayered, it hid "Manage" on the Inbox) */
+@layer base {
+  a { color: inherit; }
+}
+button { min-height: 44px; cursor: pointer; }
+button:disabled { cursor: default; }
+/* press feel (2026-11-24): main buttons and pills shrink a little while a finger is on them, so a tap
+   feels heard. In the components layer so a transition-* class on a button still wins; the Sticker
+   skin keeps its own push-down press (its rule is stronger). */
+@layer components {
+  :is(.sk-btn, .sk-btn2, .sk-btn-dark, .sk-btn-sm, .sk-pill, button.bg-pri, button.bg-hero) {
+    transition: transform 160ms cubic-bezier(0.23, 1, 0.32, 1);
+  }
+  :is(.sk-btn, .sk-btn2, .sk-btn-dark, .sk-btn-sm, .sk-pill, button.bg-pri, button.bg-hero):active:not(:disabled) {
+    transform: scale(0.97);
+  }
+}
+/* in the base layer so text-* / big classes on inputs win (16px stops iPhone zooming) */
+@layer base {
+  input, select, textarea { font-size: 16px; font-family: inherit; }
+  /* iPhone gives date and time boxes their own minimum width, so they stuck out of cards */
+  input[type='date'], input[type='time'] { -webkit-appearance: none; appearance: none; min-width: 0; max-width: 100%; display: block; }
+  input[type='date']::-webkit-date-and-time-value, input[type='time']::-webkit-date-and-time-value { text-align: left; margin: 0; }
+  /* without the iPhone look the time sat at the top of the box: centre it */
+  input[type='date'], input[type='time'] { line-height: 2.75rem; padding-top: 0; padding-bottom: 0; }
+}
+:focus-visible { outline: 3px solid var(--color-sec); outline-offset: 2px; }
+/* typing boxes and dropdowns get no coloured ring or border when tapped (Giorgi: it spoiled the look);
+   the blinking caret shows where you type. Buttons and links keep the ring for keyboard users. */
+input:focus-visible, textarea:focus-visible, select:focus-visible { outline: none; }
+/* the ring shows only while someone moves with the Tab key; after a tap or click it stays hidden (main.tsx sets data-keys) */
+html:not([data-keys]) :focus-visible { outline: none; }
+input[type='checkbox']:focus-visible, input[type='radio']:focus-visible, input[type='file']:focus-visible { outline: 3px solid var(--color-sec); outline-offset: 2px; }
+
+/* Targeted weights: the kind words pop in and glow once after "I lifted" is saved (ClientGoals.tsx) */
+@keyframes pop-glow {
+  0% { opacity: 0; transform: scale(0.6); text-shadow: none; }
+  55% { opacity: 1; transform: scale(1.12); text-shadow: 0 0 14px currentColor; }
+  80% { transform: scale(0.97); }
+  100% { opacity: 1; transform: scale(1); text-shadow: none; }
+}
+.pop-glow { display: inline-block; transform-origin: left center; animation: pop-glow 900ms cubic-bezier(0.2, 0.8, 0.3, 1.2) both; }
+
+/* and, when the goal is reached, a burst of confetti from the words */
+@keyframes confetti {
+  0% { opacity: 1; transform: translate(0, 0) rotate(0deg) scale(1); }
+  100% { opacity: 0; transform: translate(var(--dx), var(--dy)) rotate(var(--rot)) scale(0.6); }
+}
+.confetti { position: absolute; left: 30%; top: 50%; width: 8px; height: 12px; border-radius: 2px; pointer-events: none; animation: confetti 1100ms ease-out forwards; }
+
+/* water bottle on Nutrition (WaterCard.tsx): moving water, pour stream, splash drops */
+@keyframes water-wave { from { transform: translateX(0); } to { transform: translateX(-160px); } }
+.water-wave { animation: water-wave 3.2s linear infinite; }
+.water-wave-back { animation: water-wave 5s linear infinite reverse; opacity: 0.45; }
+.water-level { transition: transform 1.25s cubic-bezier(0.3, 0.7, 0.2, 1); }
+@keyframes water-pour {
+  0% { transform: scaleY(0); opacity: 1; }
+  25% { transform: scaleY(1); opacity: 1; }
+  75% { transform: scaleY(1); opacity: 1; }
+  100% { transform: scaleY(1) translateY(40px); opacity: 0; }
+}
+.water-stream { transform-origin: 80px 0; transform: scaleY(0); opacity: 0; }
+.water-stream.go { animation: water-pour 1.3s ease-in-out; }
+@keyframes water-splash { 0% { opacity: 1; transform: translate(0, 0) scale(1); } 100% { opacity: 0; transform: translate(var(--dx), -26px) scale(0.4); } }
+.water-drop { opacity: 0; }
+.water-drop.go { animation: water-splash 0.8s ease-out 0.35s; }
+
+/* loading (ui.tsx PlateLoader): a weight plate turns slowly, a coral arc runs around it */
+@keyframes plate-spin { to { transform: rotate(360deg); } }
+.plate-spin { transform-box: view-box; transform-origin: 40px 40px; animation: plate-spin 4s linear infinite; }
+.plate-arc { transform-box: view-box; transform-origin: 40px 40px; animation: plate-spin 1s linear infinite; }
+
+/* barcode scanner (BarcodeScanner.tsx): a coral line moves up and down inside the frame */
+@keyframes scan-line { 0%, 100% { top: 14%; } 50% { top: 84%; } }
+.scan-line { animation: scan-line 2.2s ease-in-out infinite; box-shadow: 0 0 12px var(--color-pri); }
+
+/* bottom sheets (BottomSheet in ui.tsx, 2026-11-24): the sheet slides up from the bottom edge and the
+   dark background fades in, instead of both jumping onto the screen. iPhone-style drawer curve. */
+@keyframes sheet-in { from { transform: translateY(100%); } }
+@keyframes sheet-fade { from { opacity: 0; } }
+.sheet-in { animation: sheet-in 320ms cubic-bezier(0.32, 0.72, 0, 1); }
+.sheet-fade { animation: sheet-fade 240ms ease-out; }
+
+/* "pulse to confirm" (2026-11-27, mock-up shop-buy.png screen 7): a ticked set pops a little with a fading green
+   ring; the "done" / "food added" lines pop softly; a swapped icon (timer play/pause) fades in out of a blur */
+@keyframes tick-pop {
+  0% { transform: scale(1); box-shadow: 0 0 0 0 color-mix(in srgb, var(--color-ok) 35%, transparent); }
+  40% { transform: scale(1.18); box-shadow: 0 0 0 6px color-mix(in srgb, var(--color-ok) 25%, transparent); }
+  100% { transform: scale(1); box-shadow: 0 0 0 10px transparent; }
+}
+.tick-pop { animation: tick-pop 300ms cubic-bezier(0.23, 1, 0.32, 1); }
+@keyframes done-pop { 0% { transform: scale(0.96); opacity: 0.4; } 60% { transform: scale(1.02); opacity: 1; } 100% { transform: scale(1); } }
+.done-pop { animation: done-pop 300ms cubic-bezier(0.23, 1, 0.32, 1); }
+@keyframes icon-in { from { opacity: 0; filter: blur(4px); transform: scale(0.8); } }
+.icon-in { animation: icon-in 180ms ease-out; }
+
+@media (prefers-reduced-motion: reduce) {
+  /* no sliding; the sheet only fades in */
+  .sheet-in { animation: sheet-fade 200ms ease-out; }
+  /* the pulse: only the colour changes */
+  .tick-pop, .done-pop, .icon-in { animation: none; }
+  .scan-line { animation: none; top: 49%; }
+  .plate-spin { animation: none; }
+  .plate-arc { animation-duration: 3s; }
+  .pop-glow { animation: none; }
+  .confetti { display: none; }
+  .water-wave, .water-wave-back { animation: none; }
+  .water-level { transition: none; }
+  .water-stream.go, .water-drop.go { animation: none; }
+  /* the press shrink still shows, but at once instead of moving */
+  :is(.sk-btn, .sk-btn2, .sk-btn-dark, .sk-btn-sm, .sk-pill, button.bg-pri, button.bg-hero) { transition: none; }
+}
+
+/* Store app only (class set in main.tsx): feel like an app, not a website.
+   No rubber-band bounce, and a page-coloured strip under the clock/battery so nothing scrolls behind them.
+   The page starts below that strip (capacitor.config.ts: contentInset 'never', the web view fills the screen). */
+.store-app, .store-app body { overscroll-behavior: none; }
+.store-app body { padding-top: env(safe-area-inset-top); }
+.store-app body::before {
+  content: ''; position: fixed; top: 0; left: 0; right: 0; z-index: 100; pointer-events: none;
+  height: env(safe-area-inset-top); background: var(--color-page);
+}
+.store-app .min-h-dvh { min-height: calc(100dvh - env(safe-area-inset-top)); }
+
+/* every other button also reacts a little under the finger (grey arrows, icon buttons, tabs): 2026-11-27 */
+@layer components {
+  button { transition: transform 160ms cubic-bezier(0.23, 1, 0.32, 1), opacity 160ms ease; }
+  button:active:not(:disabled) { transform: scale(0.97); opacity: 0.85; }
+}
